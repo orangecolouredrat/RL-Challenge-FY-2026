@@ -19,7 +19,7 @@ from animate import render_video
 
 # ── 1. Pick Your Phase & Simple Knobs ─────────────────────────────────────────
 PHASE = 2                   # Start with 2, then work up to 3 -> 4 -> 5!
-TOTAL_STEPS =131072         # None uses fast defaults (16k for Phase 2-3, 49k for Phase 4-5)
+TOTAL_STEPS = 4194304       # None uses fast defaults (16k for Phase 2-3, 49k for Phase 4-5)
 SEED = 42
 
 
@@ -44,11 +44,11 @@ def my_reward(obs: np.ndarray, action: np.ndarray, info: dict) -> float:
     # Phases 2-3 only depend on depth_err, vz, and effort; Phases 4-5 add tilt & ang_rate!
     is_depth_only = len(obs) <= 2
     reward = (
-        1.5* np.exp(-8.0 * depth_err ** 2)-3.0*(depth_err)
-        + (0.0 if is_depth_only else 1.5 * np.exp(-8.0 * tilt ** 2) - 1.8 * tilt)
+        1.5* np.exp(-8.0 * depth_err ** 2)-3.1*(depth_err)
+        + (0.0 if is_depth_only else 1.5 * np.exp(-10.0 * tilt ** 2) - 2.7* tilt)
         - 0.15 * vz
-        - 1.0 * ang_rate
-        - 1.0* effort
+        - 0.3 * ang_rate
+        - 0.05* effort
         + 0.40
     )
     return float(reward)
