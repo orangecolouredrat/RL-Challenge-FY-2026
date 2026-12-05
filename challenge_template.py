@@ -19,7 +19,7 @@ from animate import render_video
 
 # ── 1. Pick Your Phase & Simple Knobs ─────────────────────────────────────────
 PHASE = 2                   # Start with 2, then work up to 3 -> 4 -> 5!
-TOTAL_STEPS = None          # None uses fast defaults (16k for Phase 2-3, 49k for Phase 4-5)
+TOTAL_STEPS =131072         # None uses fast defaults (16k for Phase 2-3, 49k for Phase 4-5)
 SEED = 42
 
 
@@ -44,11 +44,11 @@ def my_reward(obs: np.ndarray, action: np.ndarray, info: dict) -> float:
     # Phases 2-3 only depend on depth_err, vz, and effort; Phases 4-5 add tilt & ang_rate!
     is_depth_only = len(obs) <= 2
     reward = (
-        1.5 * np.exp(-8.0 * depth_err ** 2) - 1.0 * depth_err
-        + (0.0 if is_depth_only else 1.5 * np.exp(-6.0 * tilt ** 2) - 0.8 * tilt)
+        1.5* np.exp(-8.0 * depth_err ** 2)-3.0*(depth_err)
+        + (0.0 if is_depth_only else 1.5 * np.exp(-8.0 * tilt ** 2) - 1.8 * tilt)
         - 0.15 * vz
-        - 0.10 * ang_rate
-        - 0.04 * effort
+        - 1.0 * ang_rate
+        - 1.0* effort
         + 0.40
     )
     return float(reward)
@@ -74,4 +74,4 @@ if __name__ == "__main__":
         gif_also=True,
     )
     print("\nWant to orbit around it live in 3D? Run:")
-    print(f"  python3 animate.py --mode viewer --ckpt {ckpt_path}")
+    print(f"  python animate.py --mode viewer --ckpt \"{ckpt_path}\"")
