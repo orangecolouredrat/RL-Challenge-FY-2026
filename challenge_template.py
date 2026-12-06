@@ -19,7 +19,7 @@ from animate import render_video
 
 # ── 1. Pick Your Phase & Simple Knobs ─────────────────────────────────────────
 PHASE = 2                   # Start with 2, then work up to 3 -> 4 -> 5!
-TOTAL_STEPS = 4194304       # None uses fast defaults (16k for Phase 2-3, 49k for Phase 4-5)
+TOTAL_STEPS = 524288        # None uses fast defaults (16k for Phase 2-3, 49k for Phase 4-5)
 SEED = 42
 
 
